@@ -1,1 +1,1 @@
-# vanshwadhwa.github.io
+# vanshwadhwa-math.github.io
