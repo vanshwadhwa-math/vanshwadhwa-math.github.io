@@ -4,70 +4,234 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>my wall</title>
+
+  <!-- Remember the visitor's light/dark choice before the page paints -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
   <style>
-    :root { --bg: #fdfdfb; --fg: #222; --muted: #777; --link: #0b5cad; --line: #ddd; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #17181a; --fg: #e4e4e4; --muted: #999; --link: #7db4f0; --line: #333; }
+    /* ---------- Colors ---------- */
+    :root {
+      --desk: #e9e0cd;
+      --paper: #fbf6ea;
+      --ink: #2b2622;
+      --muted: #85796b;
+      --link: #8a3b2e;
+      --accent: #e7a9a1;
+      --tape-a: rgba(231, 169, 161, 0.85);
+      --tape-b: rgba(251, 246, 234, 0.7);
+      --shadow: rgba(60, 40, 20, 0.18);
+
+      --title-font: "Shadows Into Light", cursive;
+      --body-font: "Literata", Georgia, serif;
+      --small-font: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --desk: #141210;
+        --paper: #1f1c19;
+        --ink: #e8e1d4;
+        --muted: #9a8f80;
+        --link: #e0a47f;
+        --accent: #8a4a43;
+        --tape-a: rgba(150, 90, 80, 0.8);
+        --tape-b: rgba(70, 58, 52, 0.7);
+        --shadow: rgba(0, 0, 0, 0.5);
+      }
+    }
+    :root[data-theme="dark"] {
+      --desk: #141210;
+      --paper: #1f1c19;
+      --ink: #e8e1d4;
+      --muted: #9a8f80;
+      --link: #e0a47f;
+      --accent: #8a4a43;
+      --tape-a: rgba(150, 90, 80, 0.8);
+      --tape-b: rgba(70, 58, 52, 0.7);
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
     body {
-      background: var(--bg);
-      color: var(--fg);
-      max-width: 38rem;
-      margin: 2.5rem auto;
-      padding: 0 1rem;
-      font-family: Georgia, serif;
-      line-height: 1.6;
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 1.05rem;
+      line-height: 1.7;
     }
     a { color: var(--link); }
-    header h1 { margin: 0; font-family: system-ui, sans-serif; font-size: 1.8rem; }
-    header p { margin: 0.2rem 0 0.8rem; color: var(--muted); font-style: italic; }
-    nav { font-family: system-ui, sans-serif; font-size: 0.9rem; margin-bottom: 2rem; }
-    article { padding: 1rem 0; border-top: 1px solid var(--line); }
-    article h2 { margin: 0 0 0.4rem; font-family: system-ui, sans-serif; font-size: 0.85rem; font-weight: normal; color: var(--muted); }
+
+    .wrap {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 2rem;
+    }
+
+    /* ---------- Header card with washi tape ---------- */
+    header {
+      position: relative;
+      margin-bottom: 1rem;
+      padding: 1.6rem 1.6rem 1.2rem;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 8rem;
+      height: 1.8rem;
+      transform: translateX(-50%) rotate(-2deg);
+      background: repeating-linear-gradient(
+        45deg,
+        var(--tape-a) 0,
+        var(--tape-a) 9px,
+        var(--tape-b) 9px,
+        var(--tape-b) 18px
+      );
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    header h1 {
+      margin: 0;
+      font-family: var(--title-font);
+      font-size: 42px;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+    .doodle {
+      display: inline-block;
+      margin-left: 0.3rem;
+      transform: rotate(12deg);
+    }
+    header p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ---------- Navigation and toggle ---------- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0.4rem 1rem;
+      font-family: var(--small-font);
+      font-size: 0.9rem;
+    }
+    #theme-toggle {
+      font-family: var(--small-font);
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--muted);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      cursor: pointer;
+    }
+    #theme-toggle:hover { border-color: var(--link); }
+
+    /* ---------- Posts as paper cards ---------- */
+    article {
+      margin: 0 0 1.2rem;
+      padding: 1rem 1.4rem 1.1rem;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 1px 6px var(--shadow);
+    }
+    article:target { outline: 2px solid var(--accent); }
+    article h2 {
+      margin: 0 0 0.4rem;
+      font-family: var(--small-font);
+      font-size: 0.8rem;
+      font-weight: normal;
+      color: var(--muted);
+    }
     article h2 a { color: var(--muted); text-decoration: none; }
     article h2 a:hover { text-decoration: underline; }
-    article p { margin: 0.4rem 0; }
-    blockquote { margin: 0.6rem 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+    article p { margin: 0 0 0.8rem; }
+    article > *:last-child { margin-bottom: 0; }
+
+    blockquote {
+      margin: 0 0 0.8rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent);
+      font-style: italic;
+    }
     code { font-size: 0.9em; }
-    footer { border-top: 1px solid var(--line); padding-top: 1rem; font-size: 0.85rem; color: var(--muted); font-family: system-ui, sans-serif; }
+    img { max-width: 100%; height: auto; border-radius: 4px; }
+    mjx-container[display="true"] { overflow-x: auto; }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-family: var(--small-font);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
-  <!-- Optional: maths with $...$ -->
+
   <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
-  <header>
-    <h1>my wall</h1>
-    <p>small thoughts, mostly about maths</p>
-  </header>
-  <nav>
-    <a href="#">Wall</a> • <a href="#about">About</a>
-  </nav>
+  <div class="wrap">
+    <header>
+      <h1>my wall <span class="doodle" aria-hidden="true">✏️</span></h1>
+      <p>small thoughts, mostly about maths</p>
+    </header>
 
-  <!-- NEW POSTS GO HERE, ABOVE THE NEWEST ONE -->
+    <nav>
+      <span><a href="#">Wall</a> • <a href="#about">About</a></span>
+      <button id="theme-toggle" type="button">🌙 dark</button>
+    </nav>
 
-  <article id="3">
-    <h2><a href="#3">#3 — Dec 4, 2026</a></h2>
-    <p>Third post. Quotes work too:</p>
-    <blockquote>Some quote I liked.</blockquote>
-  </article>
+    <!-- NEW POSTS GO HERE, ABOVE THE NEWEST ONE -->
 
-  <article id="2">
-    <h2><a href="#2">#2 — Dec 3, 2026</a></h2>
-    <p>Learned something neat today about $\binom{n}{k}$.</p>
-  </article>
+    <article id="1">
+      <h2><a href="#1">#1 — Dec 2, 2026</a></h2>
+      <p>First post on my new wall. Paste your own posts here.</p>
+    </article>
 
-  <article id="1">
-    <h2><a href="#1">#1 — Dec 2, 2026</a></h2>
-    <p>First post on my new wall.</p>
-  </article>
+    <article id="about">
+      <h2>About</h2>
+      <p>Write a couple of sentences about yourself and this site here.</p>
+    </article>
 
-  <article id="about">
-    <h2>About</h2>
-    <p>Write a couple of sentences about yourself and this site here.</p>
-  </article>
+    <footer>Made by hand with HTML.</footer>
+  </div>
 
-  
-  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function current() {
+        var t = root.getAttribute("data-theme");
+        if (t) return t;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function label() {
+        btn.textContent = current() === "dark" ? "☀️ light" : "🌙 dark";
+      }
+      label();
+      btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
 </body>
 </html>
