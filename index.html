@@ -198,6 +198,81 @@
     </nav>
 
     <!-- NEW POSTS GO HERE, ABOVE THE NEWEST ONE -->
+    <!-- ============ PART 1: paste once inside <head> of index.html (skip if MathJax is already there) ============ -->
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  .post .warn { border-left: 3px solid #c0392b; padding-left: .7rem; }
+  .post h3 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
+</style>
+
+
+<!-- ============ PART 2: paste where the new post should go (inside your posts container, e.g. at the top) ============ -->
+<article class="post" id="complex-techniques">
+<h2>Complex numbers: ten techniques</h2>
+<p><time datetime="2026-12-05">5 Dec 2026</time> &middot; Throughout, \(z=x+iy\) with \(x,y\in\mathbb R\).</p>
+
+<h3>1. Solving \(az+b\bar z=c\)</h3>
+<p>Conjugate: \(\bar a\bar z+\bar b z=\bar c\). Multiply the original by \(\bar a\) and the conjugated one by \(b\):
+\[ |a|^2 z+\bar a b\,\bar z=\bar a c,\qquad b\bar a\,\bar z+|b|^2 z=b\bar c. \]
+Subtract (the \(\bar z\) terms cancel):
+\[ (|a|^2-|b|^2)\,z=\bar a c-b\bar c. \]
+If \(|a|\neq|b|\): \(\displaystyle z=\frac{\bar a c-b\bar c}{|a|^2-|b|^2}\).</p>
+<p class="warn">If \(|a|=|b|\) the left side is \(0\). There is no solution unless \(\bar a c=b\bar c\); if that holds (and \(a\ne0\)) the solutions form a whole line. This is not only the case \(a=b=0\).</p>
+
+<h3>2. Expanding \(|a+b|^2\)</h3>
+<p>\(|a+b|^2=(a+b)(\bar a+\bar b)=|a|^2+|b|^2+a\bar b+\bar a b=|a|^2+|b|^2+2\,\mathrm{Re}(a\bar b)\).</p>
+
+<h3>3. If \(z+\tfrac1z\in\mathbb R\), then \(z\in\mathbb R\) or \(|z|=1\)</h3>
+<p>Real means equal to its conjugate: \(z+\frac1z=\bar z+\frac1{\bar z}\). Rearranging,
+\[ z-\bar z=\frac1{\bar z}-\frac1z=\frac{z-\bar z}{|z|^2}\ \Longrightarrow\ (z-\bar z)\Big(1-\frac1{|z|^2}\Big)=0. \]
+So \(z=\bar z\) or \(|z|=1\).</p>
+<p>Companion fact: if \(|z|=1\) and \(z\ne1\), then \(w=\frac{z+1}{z-1}\) is purely imaginary. Using \(\bar z=1/z\),
+\[ \bar w=\frac{1/z+1}{1/z-1}=\frac{1+z}{1-z}=-w,\quad\text{so } w+\bar w=2\,\mathrm{Re}(w)=0. \]
+(\(w=0\) happens at \(z=-1\); if \(z\) is also non-real then \(w\neq0\) and \(w^2<0\).)</p>
+<p class="warn">The hypothesis for the companion fact is \(|z|=1\), not \(|z|\neq1\).</p>
+
+<h3>4. Complex coefficients with a real root</h3>
+<p>Put \(z=r\in\mathbb R\) and split into real and imaginary parts. The imaginary part is usually the simpler equation and gives \(r\); the real part then gives the unknown parameter. For a monic quadratic \(z^2-sz+p\), the other root is \(s-r\) (Vieta).</p>
+<p class="warn">With complex coefficients the roots need not be conjugates.</p>
+
+<h3>5. \(z^2+|z|^2=A+iB\)</h3>
+<p>\(z^2+|z|^2=z(z+\bar z)=2z\,\mathrm{Re}(z)=2x^2+2ixy\). Comparing parts: \(x^2=\frac A2\), \(xy=\frac B2\). Then \(y^2=\frac{B^2}{4x^2}=\frac{B^2}{2A}\), so
+\[ |z|^2=x^2+y^2=\frac{A^2+B^2}{2A}\qquad(A>0). \]
+If \(A<0\) there is no solution; if \(A=0\) we need \(B=0\) and \(z\) is any purely imaginary number. The case \(A>0\) is the one where we divide by \(x\ne0\).</p>
+
+<h3>6. Non-real cube roots of unity</h3>
+<p>From \(\omega^3-1=(\omega-1)(\omega^2+\omega+1)=0\) and \(\omega\ne1\): \(1+\omega+\omega^2=0\). Then
+\[ (1-\omega)^2=1-2\omega+\omega^2=(1+\omega+\omega^2)-3\omega=-3\omega, \]
+\[ (1-\omega)(1-\omega^2)=1-\omega-\omega^2+\omega^3=2-(\omega+\omega^2)=3. \]</p>
+
+<h3>7. Two distance loci</h3>
+<p><b>Segment.</b> \(|z-a|+|z-b|=|a-b|\) iff \(z\) lies on the closed segment \(ab\). Reason: \(|a-b|=|(z-b)-(z-a)|\le|z-a|+|z-b|\), with equality iff the two vectors point in opposite directions (or one is zero), i.e. \(z\) is between \(a\) and \(b\).</p>
+<p><b>Perpendicular bisector.</b> \(|z-c|=|z-d|\): square both sides; the \(|z|^2\) cancels, leaving
+\[ \mathrm{Re}\big(z(\bar d-\bar c)\big)=\tfrac12(|d|^2-|c|^2), \]
+a line perpendicular to \(d-c\) passing through the midpoint of \(cd\).</p>
+
+<h3>8. \(|z|=1\): a quadratic modulus becomes real</h3>
+<p>For \(a,b\in\mathbb R\) and \(|z|=1\), dividing by \(z\) (which has modulus 1) and using \(1/z=\bar z\):
+\[ |z^2+az+b|=\Big|z+a+\frac bz\Big|=|z+a+b\bar z|. \]
+With \(z=x+iy\): \(z+a+b\bar z=\big(a+(1+b)x\big)+i(1-b)y\), and \(y^2=1-x^2\), so
+\[ |z^2+az+b|^2=\big(a+(1+b)x\big)^2+(1-b)^2(1-x^2),\qquad -1\le x\le1. \]
+This is an ordinary real quadratic in \(x\): complete the square, then check that the optimal \(x\) lies in \([-1,1]\).</p>
+<p>(For \(|z|=r\) the same idea gives \(|z^2+az+b|=r\,|z+a+b\bar z/r^2|\), since \(1/z=\bar z/r^2\).)</p>
+
+<h3>9. \(|\alpha|^2+|\beta|^2\) for the roots of \(z^2-sz+p\)</h3>
+<p>By technique 2, adding the expansions of \(|\alpha+\beta|^2\) and \(|\alpha-\beta|^2\) cancels the cross terms (the parallelogram identity):
+\[ |\alpha+\beta|^2+|\alpha-\beta|^2=2\big(|\alpha|^2+|\beta|^2\big). \]
+Now \(\alpha+\beta=s\), and \((\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta=s^2-4p\), so \(|\alpha-\beta|^2=|s^2-4p|\). Hence
+\[ |\alpha|^2+|\beta|^2=\frac{|s|^2+|s^2-4p|}{2}, \]
+valid for complex \(s,p\), with no square root of a complex number needed.</p>
+
+<h3>10. Arguments: \(\operatorname{Arg} w=\tfrac\pi2\)</h3>
+<p>\(\operatorname{Arg} w=\frac\pi2\) means \(\mathrm{Re}\,w=0\) <b>and</b> \(\mathrm{Im}\,w>0\) (\(w\ne0\)). For a quotient, multiply top and bottom by the conjugate of the denominator so the denominator becomes a positive real, then read off the real and imaginary parts of the numerator. Example: \(\operatorname{Arg}\frac{z-1}{z+1}=\frac\pi2\) gives \(|z|^2=1\) and \(\mathrm{Im}\,z>0\): the open upper unit semicircle.</p>
+<p class="warn">\(\mathrm{Re}\,w=0\) alone also allows \(\operatorname{Arg}w=-\frac\pi2\), so you would get the wrong half of the locus.</p>
+</article>
 <article id="2">
   <h2><a href="#2">#2 — Dec 6, 2026</a></h2>
   <p>A short teaser that shows up on the wall.</p>
